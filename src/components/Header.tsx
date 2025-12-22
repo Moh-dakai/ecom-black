@@ -1,11 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { useContext } from 'react'
-import { CartContext } from '@/lib/CartContext'
+import { useCart } from '@/lib/CartContext'
 
 export default function Header() {
-  const { cart } = useContext(CartContext)
+  const { cart } = useCart()
 
   const cartItemCount = cart.reduce((total, item) => total + item.quantity, 0)
 
@@ -27,6 +26,9 @@ export default function Header() {
                   {cartItemCount}
                 </span>
               )}
+            </Link>
+            <Link href="/admin" className="text-gray-700 hover:text-gray-900">
+              Admin
             </Link>
             <Link href="/login" className="text-gray-700 hover:text-gray-900">
               Login

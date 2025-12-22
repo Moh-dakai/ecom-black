@@ -8,9 +8,9 @@
 - [x] Set up Supabase client in src/lib/supabase.ts
 
 ## Database Schema
-- [ ] Create products table in Supabase
-- [ ] Create orders table in Supabase
-- [ ] Create customers table in Supabase
+- [x] Create products table in Supabase
+- [x] Create orders table in Supabase
+- [x] Create customers table in Supabase
 - [x] Create types for products, orders, customers in src/lib/types.ts
 
 ## Frontend Components
@@ -23,12 +23,14 @@
 - [x] Update src/app/page.tsx for product listing
 - [x] Create src/app/cart/page.tsx
 - [x] Create src/app/checkout/page.tsx
-- [ ] Create src/app/login/page.tsx
-- [ ] Create src/app/signup/page.tsx
+- [x] Create src/app/login/page.tsx
+- [x] Create src/app/signup/page.tsx
 
 ## Functionality
 - [x] Implement product fetching from Supabase (with fallback)
 - [x] Add cart state management (Context API)
+- [x] Add product image upload functionality
+- [x] Create admin page for product management
 - [ ] Add authentication with Supabase Auth
 - [ ] Integrate Paystack for payments
 - [ ] Create API routes for orders and payments
@@ -40,5 +42,3 @@
 
 ## Testing and Deployment
 - [x] Test locally with npm run dev (ready to test)
-- [ ] Deploy to Vercel
-- [ ] Test deployed version
