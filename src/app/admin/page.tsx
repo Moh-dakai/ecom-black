@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Product } from '@/lib/types'
-import { supabase } from '@/lib/supabase'
+import { createClient } from '@/lib/supabase'
 import ImageUpload from '@/components/ImageUpload'
 
 export default function AdminPage() {
@@ -41,6 +41,7 @@ export default function AdminPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
+      const supabase = createClient()
       const productData = {
         name: formData.name,
         description: formData.description,
@@ -89,6 +90,7 @@ export default function AdminPage() {
     if (!confirm('Are you sure you want to delete this product?')) return
 
     try {
+      const supabase = createClient()
       const { error } = await supabase
         .from('products')
         .delete()
