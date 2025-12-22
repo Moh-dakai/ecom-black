@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { supabase } from '@/lib/supabase'
+import { createClient } from '@/lib/supabase'
 
 interface ImageUploadProps {
   onImageUploaded: (url: string) => void
@@ -25,6 +25,7 @@ export default function ImageUpload({ onImageUploaded, currentImageUrl }: ImageU
       const fileName = `${Math.random()}.${fileExt}`
       const filePath = `product-images/${fileName}`
 
+      const supabase = createClient()
       const { error: uploadError } = await supabase.storage
         .from('products')
         .upload(filePath, file)

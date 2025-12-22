@@ -24,6 +24,7 @@ export default function AdminPage() {
 
   const fetchProducts = async () => {
     try {
+      const supabase = createClient()
       const { data, error } = await supabase
         .from('products')
         .select('*')

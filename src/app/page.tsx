@@ -15,6 +15,7 @@ export default function Home() {
 
   const fetchProducts = async () => {
     try {
+      const supabase = createClient()
       const { data, error } = await supabase
         .from('products')
         .select('*')

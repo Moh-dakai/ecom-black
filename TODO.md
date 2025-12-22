@@ -6,6 +6,8 @@
 - [x] Set up Supabase project and get API keys (user completed)
 - [x] Create .env.local with Supabase credentials (user completed)
 - [x] Set up Supabase client in src/lib/supabase.ts
+- [x] Create 'products' storage bucket in Supabase (public access)
+- [x] Configure storage policies for image uploads (RLS policies)
 
 ## Database Schema
 - [x] Create products table in Supabase
@@ -29,7 +31,7 @@
 ## Functionality
 - [x] Implement product fetching from Supabase (with fallback)
 - [x] Add cart state management (Context API)
-- [x] Add authentication with Supabase Auth
+- [x] Add authentication with Supabase Auth ✅ COMPLETE
 - [ ] Integrate Paystack for payments
 - [ ] Create API routes for orders and payments
 
