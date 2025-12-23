@@ -31,6 +31,7 @@ export interface Customer {
   name: string
   address: string
   phone: string
+  is_admin: boolean
   created_at: string
   updated_at: string
 }

@@ -36,7 +36,7 @@ export default function Header() {
                 </span>
               )}
             </Link>
-            {user && (
+            {user && user.is_admin && (
               <Link href="/admin" className="text-white hover:text-blue-100 transition-colors duration-200 font-medium">
                 Admin
               </Link>

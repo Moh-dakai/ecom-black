@@ -5,7 +5,7 @@ import { User, Session } from '@supabase/supabase-js'
 import { createClient } from './supabase'
 
 type AuthContextType = {
-  user: User | null
+  user: (User & { is_admin?: boolean }) | null
   session: Session | null
   loading: boolean
   signOut: () => Promise<void>
@@ -14,7 +14,7 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
+  const [user, setUser] = useState<(User & { is_admin?: boolean }) | null>(null)
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
   const supabase = createClient()
@@ -23,8 +23,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Get initial session
     const getSession = async () => {
       const { data: { session } } = await supabase.auth.getSession()
+      if (session?.user) {
+        const { data: customer } = await supabase
+          .from('customers')
+          .select('is_admin')
+          .eq('id', session.user.id)
+          .single()
+        setUser({ ...session.user, is_admin: customer?.is_admin || false })
+      } else {
+        setUser(null)
+      }
       setSession(session)
-      setUser(session?.user ?? null)
       setLoading(false)
     }
 
@@ -33,8 +42,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
+        if (session?.user) {
+          const { data: customer } = await supabase
+            .from('customers')
+            .select('is_admin')
+            .eq('id', session.user.id)
+            .single()
+          setUser({ ...session.user, is_admin: customer?.is_admin || false })
+        } else {
+          setUser(null)
+        }
         setSession(session)
-        setUser(session?.user ?? null)
         setLoading(false)
       }
     )
