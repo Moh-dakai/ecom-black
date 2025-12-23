@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { Product } from '@/lib/types'
-import { createClient } from '@/lib/supabase'
 import ImageUpload from '@/components/ImageUpload'
 
 export default function AdminPage() {
@@ -24,16 +23,14 @@ export default function AdminPage() {
 
   const fetchProducts = async () => {
     try {
-      const supabase = createClient()
-      const { data, error } = await supabase
-        .from('products')
-        .select('*')
-        .order('created_at', { ascending: false })
-
-      if (error) throw error
-      setProducts(data || [])
+      setLoading(true)
+      const res = await fetch('/api/admin/products')
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error)
+      setProducts(data)
     } catch (error) {
       console.error('Error fetching products:', error)
+      alert('Error fetching products')
     } finally {
       setLoading(false)
     }
@@ -42,30 +39,22 @@ export default function AdminPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
-      const supabase = createClient()
-      const productData = {
-        name: formData.name,
-        description: formData.description,
-        price: parseFloat(formData.price),
-        category: formData.category,
-        stock_quantity: parseInt(formData.stock_quantity),
-        image_url: formData.image_url
-      }
+      const res = await fetch('/api/admin/products', {
+        method: editingProduct ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: editingProduct?.id,
+          name: formData.name,
+          description: formData.description,
+          price: parseFloat(formData.price),
+          category: formData.category,
+          stock_quantity: parseInt(formData.stock_quantity),
+          image_url: formData.image_url
+        })
+      })
 
-      if (editingProduct) {
-        const { error } = await supabase
-          .from('products')
-          .update(productData)
-          .eq('id', editingProduct.id)
-
-        if (error) throw error
-      } else {
-        const { error } = await supabase
-          .from('products')
-          .insert([productData])
-
-        if (error) throw error
-      }
+      const result = await res.json()
+      if (!res.ok) throw new Error(result.error)
 
       resetForm()
       fetchProducts()
@@ -89,15 +78,16 @@ export default function AdminPage() {
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this product?')) return
-
     try {
-      const supabase = createClient()
-      const { error } = await supabase
-        .from('products')
-        .delete()
-        .eq('id', id)
+      const res = await fetch('/api/admin/products', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      })
 
-      if (error) throw error
+      const result = await res.json()
+      if (!res.ok) throw new Error(result.error)
+
       fetchProducts()
     } catch (error) {
       console.error('Error deleting product:', error)
