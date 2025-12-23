@@ -29,7 +29,7 @@ export default function Login() {
       } else {
         router.push('/')
       }
-    } catch (error) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)
@@ -100,7 +100,7 @@ export default function Login() {
               href="/signup"
               className="font-medium text-blue-600 hover:text-blue-500"
             >
-              Don't have an account? Sign up
+              Don&apos;t have an account? Sign up
             </Link>
           </div>
         </form>

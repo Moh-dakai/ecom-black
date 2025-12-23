@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/auth-helpers-nextjs'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import type { SerializeOptions } from 'cookie'
 
 export async function middleware(req: NextRequest) {
   let res = NextResponse.next()
@@ -13,7 +14,7 @@ export async function middleware(req: NextRequest) {
         get(name: string) {
           return req.cookies.get(name)?.value
         },
-        set(name: string, value: string, options: any) {
+        set(name: string, value: string, options: SerializeOptions) {
           req.cookies.set({
             name,
             value,
@@ -26,7 +27,7 @@ export async function middleware(req: NextRequest) {
             ...options,
           })
         },
-        remove(name: string, options: any) {
+        remove(name: string, options: SerializeOptions) {
           req.cookies.set({
             name,
             value: '',
