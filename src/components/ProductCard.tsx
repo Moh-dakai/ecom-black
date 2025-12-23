@@ -11,7 +11,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">
-      <div className="relative h-56 bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center overflow-hidden">
+      <div className="relative h-56 bg-linear-to-br from-gray-50 to-gray-100 flex items-center justify-center overflow-hidden">
         {product.image_url ? (
           <Image
             src={product.image_url}
@@ -61,7 +61,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           className={`w-full py-3 px-4 rounded-lg font-semibold text-sm transition-all duration-200 ${
             product.stock_quantity === 0
               ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              : 'bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 hover:shadow-lg transform hover:scale-105'
+              : 'bg-linear-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 hover:shadow-lg transform hover:scale-105'
           }`}
           disabled={product.stock_quantity === 0}
         >
