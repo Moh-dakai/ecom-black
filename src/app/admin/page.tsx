@@ -67,12 +67,12 @@ export default function AdminPage() {
   const handleEdit = (product: Product) => {
     setEditingProduct(product)
     setFormData({
-      name: product.name,
-      description: product.description,
-      price: product.price.toString(),
-      category: product.category,
-      stock_quantity: product.stock_quantity.toString(),
-      image_url: product.image_url
+      name: product.name || '',
+      description: product.description || '',
+      price: product.price ? product.price.toString() : '',
+      category: product.category || '',
+      stock_quantity: product.stock_quantity ? product.stock_quantity.toString() : '',
+      image_url: product.image_url || ''
     })
   }
 
