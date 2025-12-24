@@ -9,6 +9,11 @@ export interface Product {
   created_at: string
 }
 
+export interface CartItem {
+  product: Product
+  quantity: number
+}
+
 export interface OrderItem {
   id: string
   order_id: string
