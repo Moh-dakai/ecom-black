@@ -34,7 +34,7 @@ export default function Signup() {
     }
 
     try {
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
       })
@@ -42,6 +42,23 @@ export default function Signup() {
       if (error) {
         setError(error.message)
       } else {
+        // Create customer record in database
+        if (data.user) {
+          const { error: customerError } = await supabase
+            .from('customers')
+            .insert({
+              id: data.user.id,
+              email: data.user.email,
+              is_admin: false,
+              created_at: new Date().toISOString(),
+            })
+
+          if (customerError) {
+            console.error('Error creating customer record:', customerError)
+            // Don't show error to user as auth was successful
+          }
+        }
+
         router.push('/login?message=Check your email to confirm your account')
       }
     } catch (error) {

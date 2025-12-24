@@ -1,12 +1,14 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Product } from '@/lib/types'
+import { Product, Customer } from '@/lib/types'
 import ImageUpload from '@/components/ImageUpload'
 
 export default function AdminPage() {
   const [products, setProducts] = useState<Product[]>([])
+  const [customers, setCustomers] = useState<Customer[]>([])
   const [loading, setLoading] = useState(true)
+  const [activeTab, setActiveTab] = useState<'products' | 'users'>('products')
   const [editingProduct, setEditingProduct] = useState<Product | null>(null)
   const [formData, setFormData] = useState({
     name: '',
@@ -16,10 +18,6 @@ export default function AdminPage() {
     stock_quantity: '',
     image_url: ''
   })
-
-  useEffect(() => {
-    fetchProducts()
-  }, [])
 
   const fetchProducts = async () => {
     try {
@@ -33,6 +31,43 @@ export default function AdminPage() {
       alert('Error fetching products')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const fetchCustomers = async () => {
+    try {
+      const res = await fetch('/api/admin/users')
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error)
+      setCustomers(data)
+    } catch (error) {
+      console.error('Error fetching customers:', error)
+      alert('Error fetching customers')
+    }
+  }
+
+  useEffect(() => {
+    fetchProducts()
+    if (activeTab === 'users') {
+      fetchCustomers()
+    }
+  }, [activeTab])
+
+  const toggleAdminStatus = async (customerId: string, currentStatus: boolean) => {
+    try {
+      const res = await fetch('/api/admin/users', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: customerId, is_admin: !currentStatus })
+      })
+
+      const result = await res.json()
+      if (!res.ok) throw new Error(result.error)
+
+      fetchCustomers()
+    } catch (error) {
+      console.error('Error updating admin status:', error)
+      alert('Error updating admin status: ' + (error as Error).message)
     }
   }
 
@@ -121,9 +156,36 @@ export default function AdminPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">Product Management</h1>
+      <h1 className="text-3xl font-bold text-gray-900 mb-8">Admin Dashboard</h1>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      {/* Tab Navigation */}
+      <div className="mb-8">
+        <nav className="flex space-x-8">
+          <button
+            onClick={() => setActiveTab('products')}
+            className={`py-2 px-1 border-b-2 font-medium text-sm ${
+              activeTab === 'products'
+                ? 'border-blue-500 text-blue-600'
+                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+            }`}
+          >
+            Products
+          </button>
+          <button
+            onClick={() => setActiveTab('users')}
+            className={`py-2 px-1 border-b-2 font-medium text-sm ${
+              activeTab === 'users'
+                ? 'border-blue-500 text-blue-600'
+                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+            }`}
+          >
+            Users
+          </button>
+        </nav>
+      </div>
+
+      {activeTab === 'products' ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Product Form */}
         <div className="bg-white rounded-lg shadow-md p-6">
           <h2 className="text-xl font-semibold mb-4">
@@ -279,6 +341,49 @@ export default function AdminPage() {
           )}
         </div>
       </div>
+      ) : (
+        <div className="bg-white rounded-lg shadow-md p-6">
+          <h2 className="text-xl font-semibold mb-4">User Management</h2>
+
+          {customers.length === 0 ? (
+            <p className="text-gray-500">No users found.</p>
+          ) : (
+            <div className="space-y-4 max-h-96 overflow-y-auto">
+              {customers.map((customer) => (
+                <div key={customer.id} className="border border-gray-200 rounded-lg p-4">
+                  <div className="flex justify-between items-center">
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-gray-900">{customer.email}</h3>
+                      <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500">
+                        <span>Joined: {new Date(customer.created_at).toLocaleDateString()}</span>
+                        <span className={`px-2 py-1 rounded text-xs ${
+                          customer.is_admin
+                            ? 'bg-red-100 text-red-800'
+                            : 'bg-gray-100 text-gray-800'
+                        }`}>
+                          {customer.is_admin ? 'Admin' : 'Customer'}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex space-x-2 ml-4">
+                      <button
+                        onClick={() => toggleAdminStatus(customer.id, customer.is_admin)}
+                        className={`px-3 py-1 rounded text-sm transition-colors duration-200 ${
+                          customer.is_admin
+                            ? 'bg-gray-500 text-white hover:bg-gray-600'
+                            : 'bg-red-500 text-white hover:bg-red-600'
+                        }`}
+                      >
+                        {customer.is_admin ? 'Remove Admin' : 'Make Admin'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }
