@@ -22,20 +22,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Get initial session
     const getSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession()
-      if (session?.user) {
-        const { data: customer } = await supabase
-          .from('customers')
-          .select('is_admin')
-          .eq('id', session.user.id)
-          .single()
-        console.debug('Auth:init session.user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
-        setUser({ ...session.user, is_admin: customer?.is_admin || false })
-      } else {
+      try {
+        const sessRes = await supabase.auth.getSession()
+        const session = sessRes.data?.session ?? null
+
+        if (session?.user) {
+          const { data: customer, error } = await supabase
+            .from('customers')
+            .select('is_admin')
+            .eq('id', session.user.id)
+            .single()
+
+          if (error) {
+            console.error('Auth:getSession customer fetch error:', error)
+          }
+
+          console.debug('Auth:init session.user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
+
+          const isAdminFromMeta = (session.user.user_metadata as any)?.is_admin
+          setUser({ ...session.user, is_admin: customer?.is_admin ?? isAdminFromMeta ?? false })
+        } else {
+          setUser(null)
+        }
+
+        setSession(session)
+        setLoading(false)
+      } catch (err) {
+        console.error('Auth:getSession unexpected error:', err)
         setUser(null)
+        setSession(null)
+        setLoading(false)
       }
-      setSession(session)
-      setLoading(false)
     }
 
     getSession()
@@ -69,9 +86,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             }
           }
 
+          if (error && error.code !== 'PGRST116') {
+            console.error('Auth:onAuthStateChange customer fetch error:', error)
+          }
+
           console.debug('Auth:onAuthStateChange event=', event, 'user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
 
-          setUser({ ...session.user, is_admin: customer?.is_admin || false })
+          const isAdminFromMeta = (session.user.user_metadata as any)?.is_admin
+          setUser({ ...session.user, is_admin: customer?.is_admin ?? isAdminFromMeta ?? false })
         } else {
           setUser(null)
         }
