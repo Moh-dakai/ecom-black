@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import ProductCard from '@/components/ProductCard'
 import { Product } from '@/lib/types'
-import { createClient } from '@/lib/supabase'
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([])
@@ -47,7 +46,7 @@ export default function Home() {
   }
 
   return (
-    <div className="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+    <div className="bg-linear-to-br from-gray-50 to-gray-100 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Hero Section */}
         <div className="text-center mb-12 animate-fade-in">

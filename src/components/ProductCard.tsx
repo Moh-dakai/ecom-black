@@ -1,8 +1,6 @@
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
 import { Product } from '@/lib/types'
 import { useCart } from '@/lib/CartContext'
-import { useAuth } from '@/lib/AuthContext'
 
 interface ProductCardProps {
   product: Product
@@ -10,8 +8,6 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart()
-  const { user } = useAuth()
-  const router = useRouter()
 
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">

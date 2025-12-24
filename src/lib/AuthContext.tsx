@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { User, Session } from '@supabase/supabase-js'
 import { createClient } from './supabase'
 
@@ -18,6 +19,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
   const supabase = useMemo(() => createClient(), [])
+  const router = useRouter()
 
   useEffect(() => {
     // Get initial session
@@ -39,7 +41,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
           console.debug('Auth:init session.user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
 
-          const isAdminFromMeta = (session.user.user_metadata as any)?.is_admin
+          const isAdminFromMeta = (session.user.user_metadata as Record<string, unknown>)?.is_admin as boolean | undefined
           setUser({ ...session.user, is_admin: customer?.is_admin ?? isAdminFromMeta ?? false })
         } else {
           setUser(null)
@@ -62,11 +64,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       async (event, session) => {
         if (session?.user) {
           // Try to get existing customer record
-          let { data: customer, error } = await supabase
+          let customer: { is_admin: boolean } | null
+          const { data, error } = await supabase
             .from('customers')
             .select('is_admin')
             .eq('id', session.user.id)
             .single()
+          customer = data
 
           // If customer record doesn't exist, create one
           if (error && error.code === 'PGRST116') {
@@ -92,7 +96,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
           console.debug('Auth:onAuthStateChange event=', event, 'user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
 
-          const isAdminFromMeta = (session.user.user_metadata as any)?.is_admin
+          const isAdminFromMeta = (session.user.user_metadata as Record<string, unknown>)?.is_admin as boolean | undefined
           setUser({ ...session.user, is_admin: customer?.is_admin ?? isAdminFromMeta ?? false })
         } else {
           setUser(null)
@@ -109,7 +113,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await supabase.auth.signOut()
       // Redirect to home page after sign out
-      window.location.href = '/'
+      router.push('/')
     } catch (error) {
       console.error('Error signing out:', error)
     }
