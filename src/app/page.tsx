@@ -25,30 +25,7 @@ export default function Home() {
 
       if (error) {
         console.error('Error fetching products:', error)
-        // For demo purposes, use mock data if Supabase is not set up
-        setProducts([
-          {
-            id: '1',
-            name: 'Sample Product 1',
-            description: 'This is a sample product description.',
-            price: 29.99,
-            image_url: '/placeholder-product.jpg',
-            category: 'Electronics',
-            stock_quantity: 10,
-            created_at: new Date().toISOString(),
-            
-          },
-          {
-            id: '2',
-            name: 'Sample Product 2',
-            description: 'Another sample product with different features.',
-            price: 49.99,
-            image_url: '/placeholder-product.jpg',
-            category: 'Clothing',
-            stock_quantity: 5,
-            created_at: new Date().toISOString(),
-          }
-        ])
+        setProducts([])
       } else {
         setProducts(data || [])
       }

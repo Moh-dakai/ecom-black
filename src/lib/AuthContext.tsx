@@ -43,11 +43,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         if (session?.user) {
-          const { data: customer } = await supabase
+          // Try to get existing customer record
+          let { data: customer, error } = await supabase
             .from('customers')
             .select('is_admin')
             .eq('id', session.user.id)
             .single()
+
+          // If customer record doesn't exist, create one
+          if (error && error.code === 'PGRST116') {
+            const { data: newCustomer, error: insertError } = await supabase
+              .from('customers')
+              .insert({
+                id: session.user.id,
+                email: session.user.email,
+                full_name: session.user.user_metadata?.full_name || '',
+                is_admin: false,
+              })
+              .select('is_admin')
+              .single()
+
+            if (!insertError && newCustomer) {
+              customer = newCustomer
+            }
+          }
+
           setUser({ ...session.user, is_admin: customer?.is_admin || false })
         } else {
           setUser(null)
