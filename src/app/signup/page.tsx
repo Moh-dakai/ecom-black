@@ -34,13 +34,13 @@ export default function Signup() {
     }
 
     try {
-      const { data, error } = await supabase.auth.signUp({
+      const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
       })
 
-      if (error) {
-        setError(error.message)
+      if (signUpError) {
+        setError(signUpError.message)
       } else {
         // Create customer record in database
         if (data.user) {
@@ -49,8 +49,10 @@ export default function Signup() {
             .insert({
               id: data.user.id,
               email: data.user.email,
+              name: '',
+              address: '',
+              phone: '',
               is_admin: false,
-              created_at: new Date().toISOString(),
             })
 
           if (customerError) {
@@ -61,7 +63,8 @@ export default function Signup() {
 
         router.push('/login?message=Check your email to confirm your account')
       }
-    } catch (error) {
+    } catch (err: unknown) {
+      console.error(err instanceof Error ? err.message : String(err))
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)
