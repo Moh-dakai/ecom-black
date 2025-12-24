@@ -21,3 +21,5 @@ export const createServerSupabaseClient = async () => {
     },
   })
 }
+
+export { createClient } from './supabase'

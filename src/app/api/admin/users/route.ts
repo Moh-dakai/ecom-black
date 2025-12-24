@@ -16,8 +16,9 @@ export async function GET() {
     }
 
     return NextResponse.json(customers)
-  } catch (error: any) {
-    console.error('Error in GET /api/admin/users:', error.message)
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error)
+    console.error('Error in GET /api/admin/users:', message)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
@@ -52,8 +53,9 @@ export async function PUT(request: NextRequest) {
     }
 
     return NextResponse.json(data[0])
-  } catch (error: any) {
-    console.error('Error in PUT /api/admin/users:', error.message)
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error)
+    console.error('Error in PUT /api/admin/users:', message)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }

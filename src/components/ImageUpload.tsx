@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 
 interface ImageUploadProps {
   onImageUploaded: (url: string) => void
@@ -72,9 +73,11 @@ export default function ImageUpload({
 
       {previewUrl && (
         <div className="relative w-32 h-32 border border-gray-300 rounded-lg overflow-hidden">
-          <img
+          <Image
             src={previewUrl}
             alt="Product preview"
+            width={128}
+            height={128}
             className="w-full h-full object-cover"
           />
         </div>

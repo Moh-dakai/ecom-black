@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white">
@@ -29,10 +31,10 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              <li><a href="/" className="text-gray-400 hover:text-white transition-colors duration-200">Home</a></li>
-              <li><a href="/cart" className="text-gray-400 hover:text-white transition-colors duration-200">Cart</a></li>
-              <li><a href="/login" className="text-gray-400 hover:text-white transition-colors duration-200">Login</a></li>
-              <li><a href="/signup" className="text-gray-400 hover:text-white transition-colors duration-200">Sign Up</a></li>
+              <li><Link href="/" className="text-gray-400 hover:text-white transition-colors duration-200">Home</Link></li>
+              <li><Link href="/cart" className="text-gray-400 hover:text-white transition-colors duration-200">Cart</Link></li>
+              <li><Link href="/login" className="text-gray-400 hover:text-white transition-colors duration-200">Login</Link></li>
+              <li><Link href="/signup" className="text-gray-400 hover:text-white transition-colors duration-200">Sign Up</Link></li>
             </ul>
           </div>
           <div>

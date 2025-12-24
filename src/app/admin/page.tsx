@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { Product, Customer } from '@/lib/types'
 import ImageUpload from '@/components/ImageUpload'
 
@@ -328,10 +329,12 @@ export default function AdminPage() {
                   </div>
                   {product.image_url && (
                     <div className="mt-2">
-                      <img
+                      <Image
                         src={product.image_url}
                         alt={product.name}
-                        className="w-16 h-16 object-cover rounded border"
+                        width={64}
+                        height={64}
+                        className="object-cover rounded border"
                       />
                     </div>
                   )}
