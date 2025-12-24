@@ -21,7 +21,7 @@ export default function Header() {
           <Link href="/" className="text-3xl font-bold text-white hover:text-blue-100 transition-colors duration-200">
             EcomBlack
           </Link>
-          <nav className="flex space-x-8 items-center">
+          <nav className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8 items-center">
             <Link href="/" className="text-white hover:text-blue-100 transition-colors duration-200 font-medium">
               Home
             </Link>
@@ -42,11 +42,11 @@ export default function Header() {
               </Link>
             )}
             {user ? (
-              <div className="flex items-center space-x-4">
-                <span className="text-white font-medium">Welcome, {user.email}</span>
+              <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-4">
+                <span className="text-white font-medium text-center md:text-left">Welcome, {user.email}</span>
                 <button
                   onClick={handleSignOut}
-                  className="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors duration-200 font-medium"
+                  className="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors duration-200 font-medium w-full md:w-auto"
                 >
                   Sign Out
                 </button>
