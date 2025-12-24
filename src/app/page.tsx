@@ -45,6 +45,7 @@ export default function Home() {
     )
   }
 
+  
   return (
     <div className="bg-linear-to-br from-gray-50 to-gray-100 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
