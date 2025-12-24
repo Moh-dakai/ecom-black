@@ -6,7 +6,7 @@ import { useAuth } from '@/lib/AuthContext'
 
 export default function Header() {
   const { cart } = useCart()
-  const { user, signOut } = useAuth()
+  const { user, signOut, loading } = useAuth()
 
   const cartItemCount = cart.reduce((total, item) => total + item.quantity, 0)
 
@@ -36,7 +36,7 @@ export default function Header() {
                 </span>
               )}
             </Link>
-            {user && user.is_admin && (
+            {!loading && user && user.is_admin && (
               <Link href="/admin" className="text-white hover:text-blue-100 transition-colors duration-200 font-medium">
                 Admin
               </Link>

@@ -29,6 +29,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           .select('is_admin')
           .eq('id', session.user.id)
           .single()
+        console.debug('Auth:init session.user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
         setUser({ ...session.user, is_admin: customer?.is_admin || false })
       } else {
         setUser(null)
@@ -67,6 +68,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               customer = newCustomer
             }
           }
+
+          console.debug('Auth:onAuthStateChange event=', event, 'user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
 
           setUser({ ...session.user, is_admin: customer?.is_admin || false })
         } else {
