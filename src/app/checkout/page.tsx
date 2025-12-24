@@ -24,12 +24,8 @@ export default function CheckoutPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    // Here you would integrate with Paystack for payment processing
-    // For now, we'll just simulate a successful order
-    alert('Order placed successfully! (This is a demo - no real payment processed)')
-
-    clearCart()
-    router.push('/')
+    // Redirect to payment page
+    router.push('/payment')
   }
 
   if (cart.length === 0) {
