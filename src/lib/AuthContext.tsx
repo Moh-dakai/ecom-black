@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             .single()
 
           if (error) {
-            console.error('Auth:getSession customer fetch error:', error)
+            console.error('Auth:getSession customer fetch error:', error.message || error)
           }
 
           console.debug('Auth:init session.user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
