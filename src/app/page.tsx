@@ -36,7 +36,7 @@ export default function Home() {
             category: 'Electronics',
             stock_quantity: 10,
             created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString()
+            
           },
           {
             id: '2',
@@ -47,7 +47,6 @@ export default function Home() {
             category: 'Clothing',
             stock_quantity: 5,
             created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString()
           }
         ])
       } else {
