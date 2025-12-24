@@ -17,20 +17,13 @@ export default function Home() {
 
   const fetchProducts = async () => {
     try {
-      const supabase = createClient()
-      const { data, error } = await supabase
-        .from('products')
-        .select('*')
-        .order('created_at', { ascending: false })
-
-      if (error) {
-        console.error('Error fetching products:', error)
-        setProducts([])
-      } else {
-        setProducts(data || [])
-      }
+      const res = await fetch('/api/admin/products')
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error)
+      setProducts(data)
     } catch (error) {
-      console.error('Error:', error)
+      console.error('Error fetching products:', error)
+      setProducts([])
     } finally {
       setLoading(false)
     }
