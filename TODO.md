@@ -21,3 +21,5 @@
 - Currently using test key, replace with live key in production
 - Payment amounts are in NGN, ensure currency conversion if needed
 - Customer email is hardcoded, integrate with user authentication
+ 
+ 
