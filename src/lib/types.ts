@@ -7,31 +7,30 @@ export interface Product {
   category: string
   stock_quantity: number
   created_at: string
-  updated_at: string
 }
 
-export interface CartItem {
-  product: Product
+export interface OrderItem {
+  id: string
+  order_id: string
+  product_id: string
   quantity: number
+  price: number
 }
 
 export interface Order {
   id: string
-  user_id: string
-  items: CartItem[]
+  customers_id: string
   total_amount: number
-  status: 'pending' | 'paid' | 'shipped' | 'delivered'
+  status: string
   created_at: string
-  updated_at: string
+  order_items?: OrderItem[]
 }
 
 export interface Customer {
   id: string
+  full_name: string
   email: string
-  name: string
-  address: string
   phone: string
   is_admin: boolean
   created_at: string
-  updated_at: string
 }
