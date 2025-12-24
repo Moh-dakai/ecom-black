@@ -1,50 +1,90 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase-server'
+import { createClient } from '@supabase/supabase-js'
+import { NextResponse } from 'next/server'
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!
+)
 
 export async function GET() {
-  try {
-    const supabase = createClient()
+  const { data, error } = await supabase
+    .from('products')
+    .select('*')
+    .order('created_at', { ascending: false })
 
-    const { data: customers, error } = await supabase
-      .from('customers')
-      .select('*')
-      .order('created_at', { ascending: false })
-
-    if (error) {
-      console.error('Error fetching customers:', error)
-      return NextResponse.json({ error: 'Failed to fetch customers' }, { status: 500 })
-    }
-
-    return NextResponse.json(customers)
-  } catch (error) {
-    console.error('Error in GET /api/admin/users:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  if (error) {
+    return NextResponse.json(
+      { error: error.message },
+      { status: 500 }
+    )
   }
+
+  return NextResponse.json(data)
 }
 
-export async function PUT(request: NextRequest) {
-  try {
-    const supabase = createClient()
-    const { id, is_admin } = await request.json()
+export async function POST(req: Request) {
+  const body = await req.json()
 
-    if (!id) {
-      return NextResponse.json({ error: 'Customer ID is required' }, { status: 400 })
-    }
+  const { error } = await supabase
+    .from('products')
+    .insert({
+      name: body.name,
+      price: body.price,
+      description: body.description,
+      image_url: body.image_url,
+      category: body.category,
+      stock_quantity: body.stock_quantity,
+    })
 
-    const { data, error } = await supabase
-      .from('customers')
-      .update({ is_admin })
-      .eq('id', id)
-      .select()
-
-    if (error) {
-      console.error('Error updating customer:', error)
-      return NextResponse.json({ error: 'Failed to update customer' }, { status: 500 })
-    }
-
-    return NextResponse.json(data[0])
-  } catch (error) {
-    console.error('Error in PUT /api/admin/users:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  if (error) {
+    return NextResponse.json(
+      { error: error.message },
+      { status: 500 }
+    )
   }
+
+  return NextResponse.json({ success: true })
+}
+
+export async function PUT(req: Request) {
+  const body = await req.json()
+
+  const { error } = await supabase
+    .from('products')
+    .update({
+      name: body.name,
+      price: body.price,
+      description: body.description,
+      image_url: body.image_url,
+      category: body.category,
+      stock_quantity: body.stock_quantity,
+    })
+    .eq('id', body.id)
+
+  if (error) {
+    return NextResponse.json(
+      { error: error.message },
+      { status: 500 }
+    )
+  }
+
+  return NextResponse.json({ success: true })
+}
+
+export async function DELETE(req: Request) {
+  const body = await req.json()
+
+  const { error } = await supabase
+    .from('products')
+    .delete()
+    .eq('id', body.id)
+
+  if (error) {
+    return NextResponse.json(
+      { error: error.message },
+      { status: 500 }
+    )
+  }
+
+  return NextResponse.json({ success: true })
 }
