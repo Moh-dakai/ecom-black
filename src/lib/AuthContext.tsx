@@ -14,6 +14,9 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
+// Prevent spamming the console if the DB has a recursive policy error
+let _hasLoggedCustomerPolicyError = false
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<(User & { is_admin?: boolean }) | null>(null)
   const [session, setSession] = useState<Session | null>(null)
@@ -36,7 +39,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             .single()
 
           if (error) {
-            console.error('Auth:getSession customer fetch error:', error.message || error)
+            const msg = (error.message || String(error)).toString()
+            // Suppress repetitive recursive policy error logs while still surfacing once
+            if (msg.includes('infinite recursion detected in policy')) {
+              if (!_hasLoggedCustomerPolicyError) {
+                console.error('Auth:getSession customer fetch error:', msg)
+                _hasLoggedCustomerPolicyError = true
+              }
+            } else {
+              console.error('Auth:getSession customer fetch error:', msg)
+            }
           }
 
           console.debug('Auth:init session.user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
@@ -91,7 +103,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           }
 
           if (error && error.code !== 'PGRST116') {
-            console.error('Auth:onAuthStateChange customer fetch error:', error)
+            const msg = (error.message || String(error)).toString()
+            if (msg.includes('infinite recursion detected in policy')) {
+              if (!_hasLoggedCustomerPolicyError) {
+                console.error('Auth:onAuthStateChange customer fetch error:', msg)
+                _hasLoggedCustomerPolicyError = true
+              }
+            } else {
+              console.error('Auth:onAuthStateChange customer fetch error:', msg)
+            }
           }
 
           console.debug('Auth:onAuthStateChange event=', event, 'user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
