@@ -1,4 +1,7 @@
+"use client"
+
 import Image from 'next/image'
+import Link from 'next/link'
 import { Product } from '@/lib/types'
 import { useCart } from '@/lib/CartContext'
 
@@ -10,7 +13,8 @@ export default function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart()
 
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100">
+    <Link href={`/product/${product.id}`} className="block">
+      <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 cursor-pointer">
       <div className="relative h-56 bg-linear-to-br from-gray-50 to-gray-100 flex items-center justify-center overflow-hidden">
         {product.image_url ? (
           <Image
@@ -57,7 +61,11 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
         <button
-          onClick={() => addToCart(product)}
+          onClick={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            addToCart(product)
+          }}
           className={`w-full py-3 px-4 rounded-lg font-semibold text-sm transition-all duration-200 ${
             product.stock_quantity === 0
               ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
@@ -69,5 +77,6 @@ export default function ProductCard({ product }: ProductCardProps) {
         </button>
       </div>
     </div>
+    </Link>
   )
 }

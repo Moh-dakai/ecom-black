@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useState, ReactNode } from 'react'
 import { CartItem, Product } from './types'
+import { useAuth } from './AuthContext'
+import { useRouter } from 'next/navigation'
 
 interface CartContextType {
   cart: CartItem[]
@@ -16,8 +18,16 @@ const CartContext = createContext<CartContextType | undefined>(undefined)
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([])
+  const { user, loading } = useAuth()
+  const router = useRouter()
 
   const addToCart = (product: Product) => {
+    if (loading) return
+    if (!user) {
+      router.push('/login')
+      return
+    }
+
     setCart(prevCart => {
       const existingItem = prevCart.find(item => item.product.id === product.id)
       if (existingItem) {
