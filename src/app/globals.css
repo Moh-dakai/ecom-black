@@ -64,3 +64,30 @@ html {
 .animate-fade-in {
   animation: fadeIn 0.5s ease-out;
 }
+
+/* Responsive base font sizing for better scaling on small screens */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* Utility to ensure images and media scale nicely inside cards */
+.media-fit {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Slightly tighter container for very wide screens */
+@media (min-width: 1600px) {
+  .max-w-7xl {
+    max-width: 1400px;
+  }
+}

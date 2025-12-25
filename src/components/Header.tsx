@@ -17,17 +17,14 @@ export default function Header() {
   return (
     <header className="bg-gradient-to-r from-blue-600 to-purple-600 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 sm:gap-0 h-auto sm:h-20">
           {/* Logo */}
-          <Link
-            href="/"
-            className="text-3xl font-bold text-white hover:text-blue-100 transition-colors duration-200"
-          >
+          <Link href="/" className="text-2xl sm:text-3xl font-bold text-white hover:text-blue-100 transition-colors duration-200">
             EcomBlack
           </Link>
 
           {/* Navigation */}
-          <nav className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8 items-center">
+          <nav className="w-full sm:w-auto flex flex-col md:flex-row space-y-3 md:space-y-0 md:space-x-6 items-center">
             <Link
               href="/"
               className="text-white hover:text-blue-100 transition-colors duration-200 font-medium"
@@ -35,10 +32,7 @@ export default function Header() {
               Home
             </Link>
 
-            <Link
-              href="/cart"
-              className="text-white hover:text-blue-100 transition-colors duration-200 font-medium relative"
-            >
+            <Link href="/cart" className="text-white hover:text-blue-100 transition-colors duration-200 font-medium relative">
               <svg
                 className="w-6 h-6 inline mr-1"
                 fill="none"
@@ -72,22 +66,16 @@ export default function Header() {
 
             {/* Login / User info */}
             {user ? (
-              <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-4">
-                <span className="text-white font-medium text-center md:text-left">
+              <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-4 w-full md:w-auto">
+                <span className="text-white font-medium text-center md:text-left truncate max-w-[160px]">
                   Welcome, {user.email}
                 </span>
-                <button
-                  onClick={handleSignOut}
-                  className="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors duration-200 font-medium w-full md:w-auto"
-                >
+                <button onClick={handleSignOut} className="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors duration-200 font-medium w-full md:w-auto">
                   Sign Out
                 </button>
               </div>
             ) : (
-              <Link
-                href="/login"
-                className="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors duration-200 font-medium"
-              >
+              <Link href="/login" className="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors duration-200 font-medium w-full md:w-auto text-center">
                 Login
               </Link>
             )}
