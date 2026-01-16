@@ -148,6 +148,11 @@ npm run start
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
+## 📌 License Notice
+This project is proprietary and shared publicly for portfolio and
+evaluation purposes only. Unauthorized use, reproduction, or
+distribution is prohibited.
+
 ## 📧 Support
 
 For support, email support@ecomblack.com or join our Discord community.
