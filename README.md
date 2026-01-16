@@ -153,9 +153,6 @@ This project is proprietary and shared publicly for portfolio and
 evaluation purposes only. Unauthorized use, reproduction, or
 distribution is prohibited.
 
-## 📧 Support
-
-For support, email support@ecomblack.com or join our Discord community.
 
 ## 🙏 Acknowledgments
 
