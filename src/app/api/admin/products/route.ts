@@ -1,12 +1,9 @@
-import { createClient } from '@supabase/supabase-js'
 import { NextResponse } from 'next/server'
+import { createServiceClient, requireAdmin } from '@/lib/admin-auth'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
-
+// GET is public (the storefront uses it). Every write requires an admin.
 export async function GET() {
+  const supabase = createServiceClient()
   const { data, error } = await supabase
     .from('products')
     .select('*')
@@ -23,6 +20,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const { error: denied, supabase } = await requireAdmin()
+  if (denied) return denied
+
   const body = await req.json()
 
   const { error } = await supabase
@@ -47,6 +47,9 @@ export async function POST(req: Request) {
 }
 
 export async function PUT(req: Request) {
+  const { error: denied, supabase } = await requireAdmin()
+  if (denied) return denied
+
   const body = await req.json()
 
   const { error } = await supabase
@@ -72,6 +75,9 @@ export async function PUT(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  const { error: denied, supabase } = await requireAdmin()
+  if (denied) return denied
+
   const body = await req.json()
 
   const { error } = await supabase

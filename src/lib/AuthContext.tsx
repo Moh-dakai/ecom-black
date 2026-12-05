@@ -53,8 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
           console.debug('Auth:init session.user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
 
-          const isAdminFromMeta = (session.user.user_metadata as Record<string, unknown>)?.is_admin as boolean | undefined
-          setUser({ ...session.user, is_admin: customer?.is_admin ?? isAdminFromMeta ?? false })
+          setUser({ ...session.user, is_admin: customer?.is_admin ?? false })
         } else {
           setUser(null)
         }
@@ -116,8 +115,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
           console.debug('Auth:onAuthStateChange event=', event, 'user.id=', session.user.id, 'customer.is_admin=', customer?.is_admin)
 
-          const isAdminFromMeta = (session.user.user_metadata as Record<string, unknown>)?.is_admin as boolean | undefined
-          setUser({ ...session.user, is_admin: customer?.is_admin ?? isAdminFromMeta ?? false })
+          setUser({ ...session.user, is_admin: customer?.is_admin ?? false })
         } else {
           setUser(null)
         }

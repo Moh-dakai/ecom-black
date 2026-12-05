@@ -1,12 +1,18 @@
-import { createClient } from '@supabase/supabase-js'
 import { NextResponse } from 'next/server'
+import { requireAdmin } from '@/lib/admin-auth'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY! // 🔥 admin power
-)
+const MAX_BYTES = 5 * 1024 * 1024
+const EXTENSIONS: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/gif': 'gif',
+}
 
 export async function POST(req: Request) {
+  const { error: denied, supabase } = await requireAdmin()
+  if (denied) return denied
+
   const formData = await req.formData()
   const file = formData.get('file') as File
 
@@ -14,7 +20,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'No file' }, { status: 400 })
   }
 
-  const fileExt = file.name.split('.').pop()
+  const fileExt = EXTENSIONS[file.type]
+  if (!fileExt) {
+    return NextResponse.json({ error: 'Only JPG, PNG, WEBP or GIF images are allowed' }, { status: 400 })
+  }
+  if (file.size > MAX_BYTES) {
+    return NextResponse.json({ error: 'Image must be 5 MB or smaller' }, { status: 400 })
+  }
+
   const filePath = `products/${Date.now()}.${fileExt}`
 
   const { error } = await supabase.storage

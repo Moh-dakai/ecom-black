@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase-server'
+import { requireAdmin } from '@/lib/admin-auth'
 
 export async function GET() {
   try {
-    const supabase = createClient()
+    const { error: denied, supabase } = await requireAdmin()
+    if (denied) return denied
+
 
     const { data: customers, error } = await supabase
       .from('customers')
@@ -25,7 +27,9 @@ export async function GET() {
 
 export async function PUT(request: NextRequest) {
   try {
-    const supabase = createClient()
+    const { error: denied, supabase } = await requireAdmin()
+    if (denied) return denied
+
     const { id, is_admin } = await request.json()
 
     if (!id) {
